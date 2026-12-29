@@ -1,0 +1,6 @@
+{
+    "name": "takeScreenshot",
+    "type": "action",
+    "label": "Create a screenshot",
+    "description": "Creates a picture of a web page and returns a link to it."
+}

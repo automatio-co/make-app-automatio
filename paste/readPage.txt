@@ -1,0 +1,74 @@
+===== module =====
+{
+    "name": "readPage",
+    "type": "action",
+    "label": "Get a web page",
+    "description": "Returns the title and the main content of a specific web page by its URL."
+}
+
+===== communication =====
+{
+    "url": "/api/v1/query",
+    "method": "POST",
+    "body": {
+        "tool": "web_read_url",
+        "params": {
+            "url": "{{parameters.url}}"
+        }
+    },
+    "response": {
+        "valid": {
+            "condition": "{{body.success}}",
+            "message": "{{ifempty(body.error, 'Automatio returned no data.')}}"
+        },
+        "output": {
+            "url": "{{body.data.url}}",
+            "title": "{{body.data.title}}",
+            "content": "{{body.data.content}}",
+            "creditsCharged": "{{body.automatio.credits_charged}}"
+        }
+    }
+}
+
+===== mappable-parameters =====
+[
+    {
+        "name": "url",
+        "label": "URL",
+        "type": "url",
+        "required": true,
+        "help": "For example: `https://example.com`."
+    }
+]
+
+===== interface =====
+[
+    {
+        "name": "url",
+        "label": "URL",
+        "type": "url"
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "type": "text"
+    },
+    {
+        "name": "content",
+        "label": "Content",
+        "type": "text"
+    },
+    {
+        "name": "creditsCharged",
+        "label": "Credits charged",
+        "type": "number"
+    }
+]
+
+===== samples =====
+{
+    "url": "https://example.com/",
+    "title": "Example Domain",
+    "content": "This domain is for use in documentation examples.",
+    "creditsCharged": 1
+}

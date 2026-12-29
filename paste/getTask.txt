@@ -1,0 +1,65 @@
+===== module =====
+{
+    "name": "getTask",
+    "type": "action",
+    "label": "Get a task",
+    "description": "Returns the status and the result of a specific task by its ID."
+}
+
+===== communication =====
+{
+    "url": "/api/v1/agent/{{encodeURL(parameters.id)}}",
+    "method": "GET",
+    "response": {
+        "output": {
+            "id": "{{body.jobId}}",
+            "status": "{{body.status}}",
+            "result": "{{body.result}}",
+            "creditsSpent": "{{body.creditsSpent}}"
+        }
+    }
+}
+
+===== mappable-parameters =====
+[
+    {
+        "name": "id",
+        "label": "Task ID",
+        "type": "text",
+        "required": true,
+        "help": "The ID from **Start a task** or **Watch finished tasks**."
+    }
+]
+
+===== interface =====
+[
+    {
+        "name": "id",
+        "label": "Task ID",
+        "type": "text"
+    },
+    {
+        "name": "status",
+        "label": "Status",
+        "type": "text",
+        "help": "`completed`, `failed`, `cancelled`, `running` or `awaiting_input`"
+    },
+    {
+        "name": "result",
+        "label": "Result",
+        "type": "text"
+    },
+    {
+        "name": "creditsSpent",
+        "label": "Credits spent",
+        "type": "number"
+    }
+]
+
+===== samples =====
+{
+    "id": "7f0f7f9e-3c52-4a51-9d5c-0c9f4f2f8a11",
+    "status": "completed",
+    "result": "Here are the three articles.",
+    "creditsSpent": 42
+}

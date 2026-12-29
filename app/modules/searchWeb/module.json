@@ -1,0 +1,6 @@
+{
+    "name": "searchWeb",
+    "type": "search",
+    "label": "Search web pages",
+    "description": "Returns a list of web pages filtered by a search query."
+}

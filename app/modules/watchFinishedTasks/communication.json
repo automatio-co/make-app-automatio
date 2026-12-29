@@ -1,0 +1,28 @@
+{
+    "url": "/api/v1/agent/jobs",
+    "method": "GET",
+    "qs": {
+        "limit": 100
+    },
+    "response": {
+        "limit": "{{parameters.limit}}",
+        "iterate": {
+            "container": "{{body.jobs}}",
+            "condition": "{{item.status = 'completed' || item.status = 'failed' || item.status = 'cancelled'}}"
+        },
+        "trigger": {
+            "type": "date",
+            "order": "unordered",
+            "id": "{{item.jobId}}",
+            "date": "{{item.updatedAt}}"
+        },
+        "output": {
+            "id": "{{item.jobId}}",
+            "title": "{{item.title}}",
+            "status": "{{item.status}}",
+            "creditsSpent": "{{item.creditsSpent}}",
+            "createdAt": "{{parseDate(item.createdAt)}}",
+            "updatedAt": "{{parseDate(item.updatedAt)}}"
+        }
+    }
+}

@@ -1,0 +1,30 @@
+[
+    {
+        "name": "query",
+        "label": "Query",
+        "type": "text",
+        "required": true
+    },
+    {
+        "name": "country",
+        "label": "Country",
+        "type": "text",
+        "advanced": true,
+        "help": "A two-letter country code for local results. For example: `de`."
+    },
+    {
+        "name": "language",
+        "label": "Language",
+        "type": "text",
+        "advanced": true,
+        "help": "A two-letter language code. For example: `en`."
+    },
+    {
+        "name": "limit",
+        "label": "Limit",
+        "type": "uinteger",
+        "required": true,
+        "default": 10,
+        "help": "The maximum number of results to return."
+    }
+]

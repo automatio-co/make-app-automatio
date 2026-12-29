@@ -1,0 +1,25 @@
+{
+    "url": "/api/v1/query",
+    "method": "POST",
+    "body": {
+        "tool": "web_search",
+        "params": {
+            "query": "{{parameters.query}}",
+            "country": "{{ifempty(parameters.country, undefined)}}",
+            "language": "{{ifempty(parameters.language, undefined)}}"
+        }
+    },
+    "response": {
+        "valid": {
+            "condition": "{{body.success}}",
+            "message": "{{ifempty(body.error, 'Automatio returned no data.')}}"
+        },
+        "iterate": "{{body.data.results}}",
+        "limit": "{{parameters.limit}}",
+        "output": {
+            "title": "{{item.title}}",
+            "url": "{{item.url}}",
+            "description": "{{item.description}}"
+        }
+    }
+}

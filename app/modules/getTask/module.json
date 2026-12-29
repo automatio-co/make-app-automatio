@@ -1,0 +1,6 @@
+{
+    "name": "getTask",
+    "type": "action",
+    "label": "Get a task",
+    "description": "Returns the status and the result of a specific task by its ID."
+}

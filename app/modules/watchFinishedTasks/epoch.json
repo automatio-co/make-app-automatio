@@ -1,0 +1,9 @@
+{
+    "response": {
+        "limit": 100,
+        "output": {
+            "label": "{{item.title}}",
+            "date": "{{item.updatedAt}}"
+        }
+    }
+}

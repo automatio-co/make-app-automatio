@@ -1,0 +1,9 @@
+[
+    {
+        "name": "id",
+        "label": "Task ID",
+        "type": "text",
+        "required": true,
+        "help": "The ID from **Start a task** or **Watch finished tasks**."
+    }
+]

@@ -1,0 +1,12 @@
+{
+    "url": "/api/v1/agent/{{encodeURL(parameters.id)}}",
+    "method": "GET",
+    "response": {
+        "output": {
+            "id": "{{body.jobId}}",
+            "status": "{{body.status}}",
+            "result": "{{body.result}}",
+            "creditsSpent": "{{body.creditsSpent}}"
+        }
+    }
+}

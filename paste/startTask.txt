@@ -1,0 +1,69 @@
+===== module =====
+{
+    "name": "startTask",
+    "type": "action",
+    "label": "Start a task",
+    "description": "Starts a task that an AI agent carries out from a goal in plain words. Use Watch finished tasks or Get a task for the result."
+}
+
+===== communication =====
+{
+    "url": "/api/v1/agent",
+    "method": "POST",
+    "body": {
+        "goal": "{{parameters.goal}}",
+        "idempotencyKey": "make-{{ifempty(parameters.uniqueKey, uuid)}}",
+        "conversationId": "{{ifempty(parameters.continueTaskId, undefined)}}"
+    },
+    "response": {
+        "output": {
+            "id": "{{body.jobId}}",
+            "status": "{{body.status}}"
+        }
+    }
+}
+
+===== mappable-parameters =====
+[
+    {
+        "name": "goal",
+        "label": "Goal",
+        "type": "text",
+        "required": true,
+        "multiline": true,
+        "help": "What you want done, in plain words. For example: `Find the three newest articles about heat pumps and summarize each.`"
+    },
+    {
+        "name": "continueTaskId",
+        "label": "Earlier task ID",
+        "type": "text",
+        "help": "Lets the agent use what was said and done in an earlier task."
+    },
+    {
+        "name": "uniqueKey",
+        "label": "Unique key",
+        "type": "text",
+        "advanced": true,
+        "help": "Starting with the same key twice returns the first task and does not start a second one."
+    }
+]
+
+===== interface =====
+[
+    {
+        "name": "id",
+        "label": "Task ID",
+        "type": "text"
+    },
+    {
+        "name": "status",
+        "label": "Status",
+        "type": "text"
+    }
+]
+
+===== samples =====
+{
+    "id": "7f0f7f9e-3c52-4a51-9d5c-0c9f4f2f8a11",
+    "status": "running"
+}

@@ -1,0 +1,6 @@
+{
+    "name": "startTask",
+    "type": "action",
+    "label": "Start a task",
+    "description": "Starts a task that an AI agent carries out from a goal in plain words. Use Watch finished tasks or Get a task for the result."
+}

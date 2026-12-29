@@ -1,0 +1,22 @@
+{
+    "url": "/api/v1/query",
+    "method": "POST",
+    "body": {
+        "tool": "web_read_url",
+        "params": {
+            "url": "{{parameters.url}}"
+        }
+    },
+    "response": {
+        "valid": {
+            "condition": "{{body.success}}",
+            "message": "{{ifempty(body.error, 'Automatio returned no data.')}}"
+        },
+        "output": {
+            "url": "{{body.data.url}}",
+            "title": "{{body.data.title}}",
+            "content": "{{body.data.content}}",
+            "creditsCharged": "{{body.automatio.credits_charged}}"
+        }
+    }
+}

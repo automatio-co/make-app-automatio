@@ -1,0 +1,21 @@
+{
+    "url": "https://automatio.ai/api/v1/me",
+    "method": "GET",
+    "headers": {
+        "authorization": "Bearer {{parameters.apiKey}}"
+    },
+    "response": {
+        "error": {
+            "message": "[{{statusCode}}] {{ifempty(body.error, 'Automatio could not complete the request.')}} {{body.remedy.action}}"
+        },
+        "metadata": {
+            "type": "text",
+            "value": "{{body.key.name}}"
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.authorization"
+        ]
+    }
+}

@@ -1,0 +1,12 @@
+[
+    {
+        "name": "id",
+        "label": "Task ID",
+        "type": "text"
+    },
+    {
+        "name": "status",
+        "label": "Status",
+        "type": "text"
+    }
+]

@@ -1,0 +1,136 @@
+===== module =====
+{
+    "name": "makeApiCall",
+    "type": "universal",
+    "label": "Make an API call",
+    "description": "Performs an arbitrary authorized API call."
+}
+
+===== communication =====
+{
+    "url": "https://automatio.ai/{{parameters.url}}",
+    "method": "{{parameters.method}}",
+    "type": "text",
+    "body": "{{parameters.body}}",
+    "qs": {
+        "{{...}}": "{{toCollection(parameters.qs, 'key', 'value')}}"
+    },
+    "headers": {
+        "{{...}}": "{{toCollection(parameters.headers, 'key', 'value')}}"
+    },
+    "response": {
+        "output": {
+            "body": "{{body}}",
+            "headers": "{{headers}}",
+            "statusCode": "{{statusCode}}"
+        }
+    }
+}
+
+===== mappable-parameters =====
+[
+    {
+        "name": "url",
+        "label": "URL",
+        "type": "text",
+        "required": true,
+        "help": "Enter a path relative to `https://automatio.ai`. For example: `/api/v1/me`. The paths are in the [API documentation](https://automatio.ai/api-docs)."
+    },
+    {
+        "name": "method",
+        "label": "Method",
+        "type": "select",
+        "required": true,
+        "default": "GET",
+        "options": [
+            {
+                "label": "GET",
+                "value": "GET"
+            },
+            {
+                "label": "POST",
+                "value": "POST"
+            },
+            {
+                "label": "PUT",
+                "value": "PUT"
+            },
+            {
+                "label": "PATCH",
+                "value": "PATCH"
+            },
+            {
+                "label": "DELETE",
+                "value": "DELETE"
+            }
+        ]
+    },
+    {
+        "name": "headers",
+        "label": "Headers",
+        "type": "array",
+        "spec": [
+            {
+                "name": "key",
+                "label": "Key",
+                "type": "text"
+            },
+            {
+                "name": "value",
+                "label": "Value",
+                "type": "text"
+            }
+        ],
+        "default": [
+            {
+                "key": "Content-Type",
+                "value": "application/json"
+            }
+        ],
+        "help": "You don't have to add authorization headers; we already did that for you."
+    },
+    {
+        "name": "qs",
+        "label": "Query String",
+        "type": "array",
+        "spec": [
+            {
+                "name": "key",
+                "label": "Key",
+                "type": "text"
+            },
+            {
+                "name": "value",
+                "label": "Value",
+                "type": "text"
+            }
+        ]
+    },
+    {
+        "name": "body",
+        "label": "Body",
+        "type": "any"
+    }
+]
+
+===== interface =====
+[
+    {
+        "name": "body",
+        "label": "Body",
+        "type": "any"
+    },
+    {
+        "name": "headers",
+        "label": "Headers",
+        "type": "collection"
+    },
+    {
+        "name": "statusCode",
+        "label": "Status code",
+        "type": "number"
+    }
+]
+
+===== samples =====
+{}

@@ -1,0 +1,6 @@
+{
+    "name": "watchFinishedTasks",
+    "type": "trigger",
+    "label": "Watch finished tasks",
+    "description": "Triggers when a task is completed, fails or is cancelled."
+}

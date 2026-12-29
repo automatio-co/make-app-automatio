@@ -1,0 +1,23 @@
+[
+    {
+        "name": "id",
+        "label": "Task ID",
+        "type": "text"
+    },
+    {
+        "name": "status",
+        "label": "Status",
+        "type": "text",
+        "help": "`completed`, `failed`, `cancelled`, `running` or `awaiting_input`"
+    },
+    {
+        "name": "result",
+        "label": "Result",
+        "type": "text"
+    },
+    {
+        "name": "creditsSpent",
+        "label": "Credits spent",
+        "type": "number"
+    }
+]

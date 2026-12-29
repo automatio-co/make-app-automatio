@@ -1,0 +1,104 @@
+===== module =====
+{
+    "name": "watchFinishedTasks",
+    "type": "trigger",
+    "label": "Watch finished tasks",
+    "description": "Triggers when a task is completed, fails or is cancelled."
+}
+
+===== communication =====
+{
+    "url": "/api/v1/agent/jobs",
+    "method": "GET",
+    "qs": {
+        "limit": 100
+    },
+    "response": {
+        "limit": "{{parameters.limit}}",
+        "iterate": {
+            "container": "{{body.jobs}}",
+            "condition": "{{item.status = 'completed' || item.status = 'failed' || item.status = 'cancelled'}}"
+        },
+        "trigger": {
+            "type": "date",
+            "order": "unordered",
+            "id": "{{item.jobId}}",
+            "date": "{{item.updatedAt}}"
+        },
+        "output": {
+            "id": "{{item.jobId}}",
+            "title": "{{item.title}}",
+            "status": "{{item.status}}",
+            "creditsSpent": "{{item.creditsSpent}}",
+            "createdAt": "{{parseDate(item.createdAt)}}",
+            "updatedAt": "{{parseDate(item.updatedAt)}}"
+        }
+    }
+}
+
+===== static-parameters =====
+[
+    {
+        "name": "limit",
+        "label": "Limit",
+        "type": "uinteger",
+        "required": true,
+        "default": 10,
+        "help": "The maximum number of tasks to return in one execution cycle."
+    }
+]
+
+===== epoch =====
+{
+    "response": {
+        "limit": 100,
+        "output": {
+            "label": "{{item.title}}",
+            "date": "{{item.updatedAt}}"
+        }
+    }
+}
+
+===== interface =====
+[
+    {
+        "name": "id",
+        "label": "Task ID",
+        "type": "text"
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "type": "text"
+    },
+    {
+        "name": "status",
+        "label": "Status",
+        "type": "text"
+    },
+    {
+        "name": "creditsSpent",
+        "label": "Credits spent",
+        "type": "number"
+    },
+    {
+        "name": "createdAt",
+        "label": "Created at",
+        "type": "date"
+    },
+    {
+        "name": "updatedAt",
+        "label": "Updated at",
+        "type": "date"
+    }
+]
+
+===== samples =====
+{
+    "id": "7f0f7f9e-3c52-4a51-9d5c-0c9f4f2f8a11",
+    "title": "Find three articles about heat pumps",
+    "status": "completed",
+    "creditsSpent": 42,
+    "createdAt": "2026-12-29T09:00:00.000Z",
+    "updatedAt": "2026-12-29T09:02:10.000Z"
+}

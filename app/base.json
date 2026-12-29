@@ -1,0 +1,17 @@
+{
+    "baseUrl": "https://automatio.ai",
+    "headers": {
+        "authorization": "Bearer {{connection.apiKey}}"
+    },
+    "timeout": 120000,
+    "response": {
+        "error": {
+            "message": "[{{statusCode}}] {{ifempty(body.error, 'Automatio could not complete the request.')}} {{body.remedy.action}}"
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.authorization"
+        ]
+    }
+}

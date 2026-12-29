@@ -1,0 +1,36 @@
+[
+    {
+        "name": "url",
+        "label": "URL",
+        "type": "url",
+        "required": true,
+        "help": "For example: `https://example.com`."
+    },
+    {
+        "name": "device",
+        "label": "Device",
+        "type": "select",
+        "default": "desktop",
+        "options": [
+            {
+                "label": "Desktop",
+                "value": "desktop"
+            },
+            {
+                "label": "Tablet",
+                "value": "tablet"
+            },
+            {
+                "label": "Mobile",
+                "value": "mobile"
+            }
+        ]
+    },
+    {
+        "name": "fullPage",
+        "label": "Full page",
+        "type": "boolean",
+        "default": false,
+        "help": "Captures the whole page and not only the first screen."
+    }
+]

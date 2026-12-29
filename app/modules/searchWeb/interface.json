@@ -1,0 +1,17 @@
+[
+    {
+        "name": "title",
+        "label": "Title",
+        "type": "text"
+    },
+    {
+        "name": "url",
+        "label": "URL",
+        "type": "url"
+    },
+    {
+        "name": "description",
+        "label": "Description",
+        "type": "text"
+    }
+]

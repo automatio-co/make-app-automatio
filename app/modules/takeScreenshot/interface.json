@@ -1,0 +1,27 @@
+[
+    {
+        "name": "url",
+        "label": "URL",
+        "type": "url"
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "type": "text"
+    },
+    {
+        "name": "screenshotUrl",
+        "label": "Screenshot URL",
+        "type": "url"
+    },
+    {
+        "name": "expiresAt",
+        "label": "Expires at",
+        "type": "date"
+    },
+    {
+        "name": "creditsCharged",
+        "label": "Credits charged",
+        "type": "number"
+    }
+]

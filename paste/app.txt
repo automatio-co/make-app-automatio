@@ -1,0 +1,79 @@
+===== base =====
+{
+    "baseUrl": "https://automatio.ai",
+    "headers": {
+        "authorization": "Bearer {{connection.apiKey}}"
+    },
+    "timeout": 120000,
+    "response": {
+        "error": {
+            "message": "[{{statusCode}}] {{ifempty(body.error, 'Automatio could not complete the request.')}} {{body.remedy.action}}"
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.authorization"
+        ]
+    }
+}
+
+===== parameters =====
+[
+    {
+        "name": "apiKey",
+        "type": "password",
+        "label": "API key",
+        "required": true,
+        "editable": true,
+        "help": "In Automatio, open [Integrations > API Keys](https://automatio.ai/integrations?tab=api-keys) and click **Generate Key**. The key starts with `aut_`. Tasks need **Agent runs** switched on for the key."
+    }
+]
+
+===== communication =====
+{
+    "url": "https://automatio.ai/api/v1/me",
+    "method": "GET",
+    "headers": {
+        "authorization": "Bearer {{parameters.apiKey}}"
+    },
+    "response": {
+        "error": {
+            "message": "[{{statusCode}}] {{ifempty(body.error, 'Automatio could not complete the request.')}} {{body.remedy.action}}"
+        },
+        "metadata": {
+            "type": "text",
+            "value": "{{body.key.name}}"
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.authorization"
+        ]
+    }
+}
+
+===== groups =====
+[
+    {
+        "label": "Tasks",
+        "modules": [
+            "watchFinishedTasks",
+            "startTask",
+            "getTask"
+        ]
+    },
+    {
+        "label": "Web",
+        "modules": [
+            "searchWeb",
+            "readPage",
+            "takeScreenshot"
+        ]
+    },
+    {
+        "label": "Other",
+        "modules": [
+            "makeApiCall"
+        ]
+    }
+]

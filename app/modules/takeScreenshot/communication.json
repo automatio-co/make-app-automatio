@@ -1,0 +1,25 @@
+{
+    "url": "/api/v1/query",
+    "method": "POST",
+    "body": {
+        "tool": "web_screenshot",
+        "params": {
+            "url": "{{parameters.url}}",
+            "device": "{{ifempty(parameters.device, undefined)}}",
+            "fullPage": "{{ifempty(parameters.fullPage, false)}}"
+        }
+    },
+    "response": {
+        "valid": {
+            "condition": "{{body.success}}",
+            "message": "{{ifempty(body.error, 'Automatio returned no data.')}}"
+        },
+        "output": {
+            "url": "{{body.data.url}}",
+            "title": "{{body.data.title}}",
+            "screenshotUrl": "{{body.data.screenshotUrl}}",
+            "expiresAt": "{{parseDate(body.data.expiresAt)}}",
+            "creditsCharged": "{{body.automatio.credits_charged}}"
+        }
+    }
+}

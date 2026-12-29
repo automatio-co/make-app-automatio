@@ -1,0 +1,15 @@
+{
+    "url": "/api/v1/agent",
+    "method": "POST",
+    "body": {
+        "goal": "{{parameters.goal}}",
+        "idempotencyKey": "make-{{ifempty(parameters.uniqueKey, uuid)}}",
+        "conversationId": "{{ifempty(parameters.continueTaskId, undefined)}}"
+    },
+    "response": {
+        "output": {
+            "id": "{{body.jobId}}",
+            "status": "{{body.status}}"
+        }
+    }
+}

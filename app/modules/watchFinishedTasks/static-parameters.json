@@ -1,0 +1,10 @@
+[
+    {
+        "name": "limit",
+        "label": "Limit",
+        "type": "uinteger",
+        "required": true,
+        "default": 10,
+        "help": "The maximum number of tasks to return in one execution cycle."
+    }
+]

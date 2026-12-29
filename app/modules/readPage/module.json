@@ -1,0 +1,6 @@
+{
+    "name": "readPage",
+    "type": "action",
+    "label": "Get a web page",
+    "description": "Returns the title and the main content of a specific web page by its URL."
+}

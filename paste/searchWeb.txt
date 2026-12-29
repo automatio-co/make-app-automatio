@@ -1,0 +1,92 @@
+===== module =====
+{
+    "name": "searchWeb",
+    "type": "search",
+    "label": "Search web pages",
+    "description": "Returns a list of web pages filtered by a search query."
+}
+
+===== communication =====
+{
+    "url": "/api/v1/query",
+    "method": "POST",
+    "body": {
+        "tool": "web_search",
+        "params": {
+            "query": "{{parameters.query}}",
+            "country": "{{ifempty(parameters.country, undefined)}}",
+            "language": "{{ifempty(parameters.language, undefined)}}"
+        }
+    },
+    "response": {
+        "valid": {
+            "condition": "{{body.success}}",
+            "message": "{{ifempty(body.error, 'Automatio returned no data.')}}"
+        },
+        "iterate": "{{body.data.results}}",
+        "limit": "{{parameters.limit}}",
+        "output": {
+            "title": "{{item.title}}",
+            "url": "{{item.url}}",
+            "description": "{{item.description}}"
+        }
+    }
+}
+
+===== mappable-parameters =====
+[
+    {
+        "name": "query",
+        "label": "Query",
+        "type": "text",
+        "required": true
+    },
+    {
+        "name": "country",
+        "label": "Country",
+        "type": "text",
+        "advanced": true,
+        "help": "A two-letter country code for local results. For example: `de`."
+    },
+    {
+        "name": "language",
+        "label": "Language",
+        "type": "text",
+        "advanced": true,
+        "help": "A two-letter language code. For example: `en`."
+    },
+    {
+        "name": "limit",
+        "label": "Limit",
+        "type": "uinteger",
+        "required": true,
+        "default": 10,
+        "help": "The maximum number of results to return."
+    }
+]
+
+===== interface =====
+[
+    {
+        "name": "title",
+        "label": "Title",
+        "type": "text"
+    },
+    {
+        "name": "url",
+        "label": "URL",
+        "type": "url"
+    },
+    {
+        "name": "description",
+        "label": "Description",
+        "type": "text"
+    }
+]
+
+===== samples =====
+{
+    "title": "Heat pump",
+    "url": "https://example.com/heat-pump",
+    "description": "How a heat pump works."
+}

@@ -1,0 +1,10 @@
+[
+    {
+        "name": "apiKey",
+        "type": "password",
+        "label": "API key",
+        "required": true,
+        "editable": true,
+        "help": "In Automatio, open [Integrations > API Keys](https://automatio.ai/integrations?tab=api-keys) and click **Generate Key**. The key starts with `aut_`. Tasks need **Agent runs** switched on for the key."
+    }
+]

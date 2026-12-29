@@ -1,0 +1,24 @@
+[
+    {
+        "label": "Tasks",
+        "modules": [
+            "watchFinishedTasks",
+            "startTask",
+            "getTask"
+        ]
+    },
+    {
+        "label": "Web",
+        "modules": [
+            "searchWeb",
+            "readPage",
+            "takeScreenshot"
+        ]
+    },
+    {
+        "label": "Other",
+        "modules": [
+            "makeApiCall"
+        ]
+    }
+]
